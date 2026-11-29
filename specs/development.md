@@ -40,6 +40,21 @@ Two build warnings are expected and harmless:
 - **A new Swift file:** nothing to do in the project file, the target uses a synchronized root
   group.
 
+## Version and build numbers
+
+`MARKETING_VERSION` in the project is what App Store Connect shows as the version, and it has to
+be raised for every submission: once a version is `READY_FOR_SALE` it takes no further builds, so
+a build made against a released version has nowhere to go.
+
+**`CURRENT_PROJECT_VERSION` is not the build number you will see.** Xcode Cloud assigns its own,
+and it has not matched the project file since 1.3: App Store Connect recorded 1.3 as build 4, 1.4
+as 5, 1.5.0 as 6 and 1.5.1 as 7, while the project said 1, 1, 1 and 2. The counter climbs across
+versions rather than restarting. Keep the project's value tidy by all means, but do not reason
+about uploads from it, and do not expect a clash if it repeats.
+
+`ci_scripts/ci_post_clone.sh` writes only `Secrets.swift` and `Sentry.xcconfig`. It does not touch
+either version, so raising `MARKETING_VERSION` before a push to `release` is a manual step.
+
 ## The marketing site
 
 `docs/` is the published website, served by GitHub Pages at
