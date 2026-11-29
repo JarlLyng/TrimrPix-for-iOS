@@ -3,6 +3,16 @@
 All notable changes to TrimrPix for iOS are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.5.2] - 2026-12
+
+### Changed
+- **Diagnostics are anonymous, and that took more than leaving personal data out.** Crash reporting SDKs normally attach a random identifier that stays the same for as long as the app is installed, which lets separate reports be recognised as coming from the same phone. TrimrPix now sends every report as one shared user, with no installation ID, no device ID and no hash of the device identifier. Session tracking is switched off, because a session cannot be sent without such an identifier. A crash report also lists file paths, and on iOS the app's own path contains a code that changes on every install and update, so that code is replaced before the report leaves the phone.
+- **A failure no longer says which photo it was.** When something goes wrong, the report says what the error was and how many photos it affected, and nothing that identifies a photo or your library.
+- **Our own test builds are no longer counted as yours.** A TestFlight build used to report as production, so test runs arrived looking like real crashes from real users.
+
+### Fixed
+- **Declining the replacement is a choice, not a failure.** iOS asks you to confirm before some photos are replaced. Choosing not to go ahead marked every photo in the batch as an error and reported each one. Those photos are now listed as Skipped, with the reason, and nothing is reported.
+
 ## [1.5.1] - 2026-10
 
 ### Fixed
