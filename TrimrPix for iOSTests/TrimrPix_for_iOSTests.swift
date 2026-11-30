@@ -489,4 +489,23 @@ private func uniqueColorCount(of image: CGImage) -> Int {
         item.librarySize = pickerSize * 2
         #expect(item.sizeChange == SizeChange(librarySize: pickerSize * 2, pickerSize: pickerSize, after: 100))
     }
+
+    /// The result screen counts "Compressed N of M" from `isCompressed`, and
+    /// draws one row per photo whose `sizeChange` is set (#99). If those two
+    /// ever disagree, the screen claims more photos than it shows. The row
+    /// also needs the thumbnail, or it falls back to a grey placeholder and
+    /// the point of showing the photo is lost.
+    @MainActor @Test func everyCompressedPhotoHasARowToDraw() {
+        let data = makeImageData(width: 64, height: 64, utType: .jpeg)
+        var item = ImageItem(pickerItem: PhotosPickerItem(itemIdentifier: "test"), assetIdentifier: "test", data: data)
+        item.librarySize = 2_000_000
+        item.compressedSize = 900_000
+        item.isCompressed = true
+
+        #expect(item.sizeChange != nil)
+        #expect(item.thumbnail != nil)
+        #expect(item.sizeChange?.before == 2_000_000)
+        #expect(item.sizeChange?.after == 900_000)
+        #expect(item.sizeChange?.savedPercentage == 55)
+    }
 }

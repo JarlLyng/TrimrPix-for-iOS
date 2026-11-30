@@ -755,6 +755,10 @@ private struct ResultStep: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.requestReview) private var requestReview
 
+    /// Thumbnail edge on the per-photo rows. Scaled so it keeps pace with the
+    /// text beside it instead of shrinking into a dot at accessibility sizes.
+    @ScaledMetric(relativeTo: .subheadline) private var thumbnailSize: CGFloat = 48
+
     private var successCount: Int {
         viewModel.images.filter(\.isCompressed).count
     }
@@ -794,6 +798,13 @@ private struct ResultStep: View {
 
     private var averageSavings: Int {
         SizeChange.averagePercentage(viewModel.sizeChanges)
+    }
+
+    /// The photos this run compressed, each with a before and after size
+    /// (#99). `sizeChange` is nil until a photo is compressed, so this is
+    /// also the list of rows worth drawing.
+    private var compressedItems: [ImageItem] {
+        viewModel.images.filter { $0.sizeChange != nil }
     }
 
     private var hasErrors: Bool { failCount > 0 }
@@ -886,6 +897,33 @@ private struct ResultStep: View {
                             .foregroundStyle(DesignTokens.Common.Text.tertiary(scheme))
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, DesignTokens.Spacing.lg)
+                    }
+
+                    // What it did to each photo (#99). The totals above say
+                    // how much space came back; this says which photo it came
+                    // back from. It is the only place in the app that puts a
+                    // photo next to its own sizes, which is the proof the run
+                    // worked, and the result screen used to ask for that on
+                    // trust.
+                    if !compressedItems.isEmpty {
+                        VStack(spacing: DesignTokens.Spacing.md) {
+                            ForEach(compressedItems) { item in
+                                if let change = item.sizeChange {
+                                    photoRow(item, change: change)
+                                }
+                            }
+                        }
+                        .padding(DesignTokens.Spacing.lg)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(
+                            DesignTokens.Common.Background.card(scheme),
+                            in: RoundedRectangle(cornerRadius: DesignTokens.Radius.md)
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: DesignTokens.Radius.md)
+                                .stroke(DesignTokens.Common.Border.subtle(scheme), lineWidth: 1)
+                        )
+                        .padding(.horizontal, DesignTokens.Spacing.lg)
                     }
 
                     // Error details
@@ -982,6 +1020,66 @@ private struct ResultStep: View {
                 requestReview()
             }
         }
+    }
+
+    /// One compressed photo: what it looked like, what it weighed, what it
+    /// weighs now. The arrow carries the direction rather than colour alone,
+    /// and the row reflows at the largest text sizes instead of truncating,
+    /// the way `statRow` does (1.5 shipped a confirm screen that clipped).
+    private func photoRow(_ item: ImageItem, change: SizeChange) -> some View {
+        let before = Text(change.before.formattedSize)
+            .dynamicFont(size: DesignTokens.Typography.Size.base)
+            .foregroundStyle(DesignTokens.Common.Text.secondary(scheme))
+        let arrow = Image(systemName: "arrow.right")
+            .dynamicFont(size: DesignTokens.Typography.Size.sm, relativeTo: .subheadline)
+            .foregroundStyle(DesignTokens.Common.Text.tertiary(scheme))
+        let after = Text(change.after.formattedSize)
+            .dynamicFont(size: DesignTokens.Typography.Size.base, weight: DesignTokens.Typography.Weight.bold)
+            .foregroundStyle(DesignTokens.Common.Text.primary(scheme))
+        let percent = Text(verbatim: "\(change.savedPercentage)%")
+            .dynamicFont(size: DesignTokens.Typography.Size.sm, weight: DesignTokens.Typography.Weight.bold)
+            .foregroundStyle(DesignTokens.ColorToken.State.success)
+
+        return HStack(spacing: DesignTokens.Spacing.md) {
+            Group {
+                if let thumb = item.thumbnail {
+                    Image(uiImage: thumb)
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                } else {
+                    // A photo whose thumbnail could not be made still gets a
+                    // row, so the count on screen matches the count compressed.
+                    RoundedRectangle(cornerRadius: DesignTokens.Radius.sm)
+                        .fill(DesignTokens.Common.Border.subtle(scheme))
+                }
+            }
+            .frame(width: thumbnailSize, height: thumbnailSize)
+            .clipShape(RoundedRectangle(cornerRadius: DesignTokens.Radius.sm))
+
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: DesignTokens.Spacing.sm) {
+                    before
+                    arrow
+                    after
+                    Spacer(minLength: DesignTokens.Spacing.sm)
+                    percent
+                }
+                VStack(alignment: .leading, spacing: DesignTokens.Spacing.xs) {
+                    HStack(spacing: DesignTokens.Spacing.sm) {
+                        before
+                        arrow
+                        after
+                    }
+                    percent
+                }
+            }
+        }
+        // The thumbnail is decoration and the three figures are one fact, so
+        // VoiceOver reads the row as a sentence rather than four fragments.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(String(
+            localized: "\(change.before.formattedSize) before, \(change.after.formattedSize) after, \(change.savedPercentage) percent smaller"
+        )))
     }
 
     private func statRow(label: String, value: String, color: Color? = nil) -> some View {

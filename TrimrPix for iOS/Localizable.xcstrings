@@ -2,6 +2,15 @@
   "sourceLanguage" : "en",
   "version" : "1.0",
   "strings" : {
+    "%@ before, %@ after, %lld percent smaller" : {
+      "comment" : "VoiceOver reads this for one compressed photo on the result screen. The two %@ are file sizes.",
+      "localizations" : {
+        "da" : { "stringUnit" : { "state" : "translated", "value" : "%@ før, %@ efter, %lld procent mindre" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "%@ vorher, %@ nachher, %lld Prozent kleiner" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "%@ avant, %@ après, %lld pour cent de moins" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "圧縮前 %@、圧縮後 %@、%lld パーセント削減" } }
+      }
+    },
     "1 photo" : {
       "localizations" : {
         "da" : { "stringUnit" : { "state" : "translated", "value" : "1 billede" } },
