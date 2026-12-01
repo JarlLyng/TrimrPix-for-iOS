@@ -52,6 +52,12 @@ the exact thing the frame was there to prove.
 The configure screen has almost no empty space, so it gets one sticker, in the gap beside the
 photo count. "On this iPhone" becomes "On this iPad" in the iPad set.
 
+**On the iPad the stickers sit on the ground, beside the device, not over the screen.** The
+13 inch poster puts the whole screen in the middle of a wide panel, so the same panel
+coordinates that land in empty screen space on the iPhone land on real content here. "Per photo"
+at the iPhone's position clipped the subline, and one notch lower it clipped the Target size
+button, which is the one control that frame exists to show.
+
 ## Order, and why
 
 `DESIGN.md`: order by proof, not by feature tour, and the first frame carries most of the
@@ -66,7 +72,9 @@ decision.
 
 **Keep the set telling one story.** All four frames are one run: three photos, 6.4 MB in the
 picker, a 1 MB target, an estimate of ~53% / ~3.4 MB, and 4.1 MB saved. A first pass for 1.5 had
-500 KB in one frame and 1 MB in the next, which a shopper comparing them would notice.
+500 KB in one frame and 1 MB in the next, which a shopper comparing them would notice. The iPad
+is a second run on its own simulator, and it lands on the same figures down to the row
+percentages, because the stock sample photos and the target are the same.
 
 **The two "before" sizes are not a bug.** The configure screen says 6.4 MB because it counts the
 picker's bytes, and the result rows add up to 7.0 MB because they count the library's own copies,
@@ -78,7 +86,7 @@ The site's copies in `docs/` are resized from the same raw captures, not from th
 |---|---|
 | Device | iPhone 17 Pro Max, 1320 × 2868; iPad Pro 13-inch (M5), 2064 × 2752 |
 | Slot | iPhone 6.9" and 6.3", both from the same raw captures (App Store Connect requires the 6.3" set, iPhone with Dynamic Island medium display, since 1.5.1: #80), and iPad 13 inch |
-| Captured | 2026-11-30, from `main` after #99, iOS 26.5 simulator |
+| Captured | iPhone 2026-11-30, iPad 2026-12-01, both from `main` after #99, iOS 26.5 simulator |
 | Appearance | Light, English, status bar overridden to 9:41 with full battery and signal |
 
 ## Recapturing
