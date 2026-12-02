@@ -83,7 +83,7 @@ struct SlideToConfirmView: View {
             // the same confirm flow as sliding to the end.
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Compress")
-            .accessibilityHint("Double tap to start compressing. This replaces original photos and cannot be undone.")
+            .accessibilityHint("Double tap to start compressing. This replaces the original photos. Photos keeps the originals, so you can use Revert to Original.")
             .accessibilityAddTraits(.isButton)
             .accessibilityAction {
                 guard !isConfirmed else { return }

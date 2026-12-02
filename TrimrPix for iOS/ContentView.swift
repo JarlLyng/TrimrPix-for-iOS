@@ -578,7 +578,7 @@ private struct ConfirmStep: View {
     var body: some View {
         // The content scrolls. Without this it cannot overflow, so at
         // accessibility text sizes SwiftUI truncates instead, and the line
-        // that says this cannot be undone was the first thing to go.
+        // saying the originals are replaced was the first thing to go.
         GeometryReader { proxy in
             ScrollView {
                 VStack(spacing: DesignTokens.Spacing.xl) {
@@ -596,7 +596,7 @@ private struct ConfirmStep: View {
                         .dynamicFont(size: DesignTokens.Typography.Size.xl, weight: DesignTokens.Typography.Weight.bold, relativeTo: .title2)
                         .foregroundStyle(DesignTokens.Common.Text.primary(scheme))
 
-                    Text("The original photos will be replaced with compressed versions. This cannot be undone.")
+                    Text("The original photos will be replaced with compressed versions. Photos keeps the originals, so you can use Revert to Original or find them in Recently Deleted, where they stay for 30 days.")
                         .dynamicFont(size: DesignTokens.Typography.Size.base)
                         .foregroundStyle(DesignTokens.Common.Text.secondary(scheme))
                         .multilineTextAlignment(.center)

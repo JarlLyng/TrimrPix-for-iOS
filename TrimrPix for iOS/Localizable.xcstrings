@@ -243,12 +243,12 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "完了！" } }
       }
     },
-    "Double tap to start compressing. This replaces original photos and cannot be undone." : {
+    "Double tap to start compressing. This replaces the original photos. Photos keeps the originals, so you can use Revert to Original." : {
       "localizations" : {
-        "da" : { "stringUnit" : { "state" : "translated", "value" : "Dobbelttryk for at starte komprimering. Dette erstatter de originale billeder og kan ikke fortrydes." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Doppeltippen, um die Komprimierung zu starten. Dies ersetzt die Originalfotos und kann nicht rückgängig gemacht werden." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez deux fois pour lancer la compression. Cela remplace les photos originales et est irréversible." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ダブルタップで圧縮を開始します。元の写真が置き換えられ、取り消せません。" } }
+        "da" : { "stringUnit" : { "state" : "translated", "value" : "Dobbelttryk for at starte komprimering. Dette erstatter de originale billeder. Fotos beholder originalerne, så du kan bruge Vend tilbage til original." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Doppeltippen, um die Komprimierung zu starten. Dies ersetzt die Originalfotos. Fotos behält die Originale, du kannst sie also mit „Auf Original zurücksetzen“ wiederherstellen." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez deux fois pour lancer la compression. Cela remplace les photos originales. Photos conserve les originaux, vous pouvez donc utiliser Revenir à l’original." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ダブルタップで圧縮を開始します。元の写真が置き換えられます。写真アプリはオリジナルを保持するので、「オリジナルに戻す」で元に戻せます。" } }
       }
     },
     "Each photo is compressed to about this size or smaller. Photos already smaller are left unchanged." : {
@@ -675,12 +675,12 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "目標サイズ" } }
       }
     },
-    "The original photos will be replaced with compressed versions. This cannot be undone." : {
+    "The original photos will be replaced with compressed versions. Photos keeps the originals, so you can use Revert to Original or find them in Recently Deleted, where they stay for 30 days." : {
       "localizations" : {
-        "da" : { "stringUnit" : { "state" : "translated", "value" : "De originale billeder erstattes med komprimerede versioner. Dette kan ikke fortrydes." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Originalfotos werden durch komprimierte Versionen ersetzt. Dies kann nicht rückgängig gemacht werden." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les photos originales seront remplacées par des versions compressées. Cette action est irréversible." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "元の写真は圧縮版に置き換えられます。この操作は取り消せません。" } }
+        "da" : { "stringUnit" : { "state" : "translated", "value" : "De originale billeder erstattes med komprimerede versioner. Fotos beholder originalerne, så du kan bruge Vend tilbage til original eller finde dem i Senest slettede, hvor de ligger i 30 dage." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Originalfotos werden durch komprimierte Versionen ersetzt. Fotos behält die Originale, du kannst sie also mit „Auf Original zurücksetzen“ wiederherstellen oder unter „Zuletzt gelöscht“ finden, wo sie 30 Tage bleiben." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les photos originales seront remplacées par des versions compressées. Photos conserve les originaux, vous pouvez donc utiliser Revenir à l’original ou les retrouver dans Supprimés récemment, où ils restent 30 jours." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "元の写真は圧縮版に置き換えられます。写真アプリはオリジナルを保持するので、「オリジナルに戻す」を使うか、30日間保管される「最近削除した項目」から取り戻せます。" } }
       }
     },
     "TrimrPix needs full access to your photo library to compress and replace photos. Please enable access in Settings." : {
