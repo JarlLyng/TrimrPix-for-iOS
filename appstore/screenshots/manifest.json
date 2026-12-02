@@ -1,0 +1,240 @@
+{
+  "app": "TrimrPix for iOS",
+  "mode": "light",
+  "ground": "#F1F0F6",
+  "text": "#1C1B22",
+  "accent": "#4A5900",
+  "chip": "#D0FF00",
+  "chip_text": "#000000",
+  "align": "center",
+  "weight": "Heavy",
+  "glow": 0.16,
+  "out_dir": ".",
+  "shots": [
+    {
+      "raw": "raw/4-result.png",
+      "slot": "iphone-6.9",
+      "out": "6.9-inch/1.png",
+      "shot_scale": 0.7,
+      "caption": "Smaller photos,\n[no duplicates]",
+      "subline": "The originals are replaced in your library.",
+      "stickers": [
+        {
+          "text": "JPEG",
+          "x": 0.13,
+          "y": 0.4,
+          "angle": -9
+        },
+        {
+          "text": "PNG",
+          "x": 0.88,
+          "y": 0.55,
+          "angle": 7
+        },
+        {
+          "text": "HEIC",
+          "x": 0.15,
+          "y": 0.8,
+          "angle": 6
+        }
+      ]
+    },
+    {
+      "raw": "raw/2-configure.png",
+      "slot": "iphone-6.9",
+      "out": "6.9-inch/2.png",
+      "shot_scale": 0.7,
+      "caption": "Hit an exact\n[file size]",
+      "subline": "Photos already smaller are left alone.",
+      "stickers": [
+        {
+          "text": "Per photo",
+          "x": 0.7,
+          "y": 0.345,
+          "angle": -7
+        }
+      ]
+    },
+    {
+      "raw": "raw/3-confirm.png",
+      "slot": "iphone-6.9",
+      "out": "6.9-inch/3.png",
+      "shot_scale": 0.7,
+      "caption": "Nothing changes\nuntil [you confirm]",
+      "subline": "You see the estimated saving first.",
+      "stickers": [
+        {
+          "text": "On this iPhone",
+          "x": 0.27,
+          "y": 0.42,
+          "angle": -7
+        },
+        {
+          "text": "You can cancel",
+          "x": 0.73,
+          "y": 0.8,
+          "angle": 6
+        }
+      ],
+      "cap_scale": 0.85
+    },
+    {
+      "raw": "raw/1-select.png",
+      "slot": "iphone-6.9",
+      "out": "6.9-inch/4.png",
+      "shot_scale": 0.7,
+      "caption": "Pay once.\n[No subscription.]",
+      "subline": "No ads, no accounts, no tracking."
+    },
+    {
+      "raw": "raw/4-result.png",
+      "slot": "iphone-6.3",
+      "out": "6.3-inch/1.png",
+      "shot_scale": 0.7,
+      "caption": "Smaller photos,\n[no duplicates]",
+      "subline": "The originals are replaced in your library.",
+      "stickers": [
+        {
+          "text": "JPEG",
+          "x": 0.13,
+          "y": 0.4,
+          "angle": -9
+        },
+        {
+          "text": "PNG",
+          "x": 0.88,
+          "y": 0.55,
+          "angle": 7
+        },
+        {
+          "text": "HEIC",
+          "x": 0.15,
+          "y": 0.8,
+          "angle": 6
+        }
+      ]
+    },
+    {
+      "raw": "raw/2-configure.png",
+      "slot": "iphone-6.3",
+      "out": "6.3-inch/2.png",
+      "shot_scale": 0.7,
+      "caption": "Hit an exact\n[file size]",
+      "subline": "Photos already smaller are left alone.",
+      "stickers": [
+        {
+          "text": "Per photo",
+          "x": 0.7,
+          "y": 0.345,
+          "angle": -7
+        }
+      ]
+    },
+    {
+      "raw": "raw/3-confirm.png",
+      "slot": "iphone-6.3",
+      "out": "6.3-inch/3.png",
+      "shot_scale": 0.7,
+      "caption": "Nothing changes\nuntil [you confirm]",
+      "subline": "You see the estimated saving first.",
+      "stickers": [
+        {
+          "text": "On this iPhone",
+          "x": 0.27,
+          "y": 0.42,
+          "angle": -7
+        },
+        {
+          "text": "You can cancel",
+          "x": 0.73,
+          "y": 0.8,
+          "angle": 6
+        }
+      ],
+      "cap_scale": 0.85
+    },
+    {
+      "raw": "raw/1-select.png",
+      "slot": "iphone-6.3",
+      "out": "6.3-inch/4.png",
+      "shot_scale": 0.7,
+      "caption": "Pay once.\n[No subscription.]",
+      "subline": "No ads, no accounts, no tracking."
+    },
+    {
+      "raw": "raw-ipad/4-result.png",
+      "slot": "ipad-13",
+      "out": "13-inch-ipad/1.png",
+      "shot_scale": 0.7,
+      "caption": "Smaller photos,\n[no duplicates]",
+      "subline": "The originals are replaced in your library.",
+      "stickers": [
+        {
+          "text": "JPEG",
+          "x": 0.13,
+          "y": 0.4,
+          "angle": -9
+        },
+        {
+          "text": "PNG",
+          "x": 0.88,
+          "y": 0.55,
+          "angle": 7
+        },
+        {
+          "text": "HEIC",
+          "x": 0.15,
+          "y": 0.8,
+          "angle": 6
+        }
+      ]
+    },
+    {
+      "raw": "raw-ipad/2-configure.png",
+      "slot": "ipad-13",
+      "out": "13-inch-ipad/2.png",
+      "shot_scale": 0.7,
+      "caption": "Hit an exact\n[file size]",
+      "subline": "Photos already smaller are left alone.",
+      "stickers": [
+        {
+          "text": "Per photo",
+          "x": 0.82,
+          "y": 0.42,
+          "angle": -7
+        }
+      ]
+    },
+    {
+      "raw": "raw-ipad/3-confirm.png",
+      "slot": "ipad-13",
+      "out": "13-inch-ipad/3.png",
+      "shot_scale": 0.7,
+      "caption": "Nothing changes\nuntil [you confirm]",
+      "subline": "You see the estimated saving first.",
+      "stickers": [
+        {
+          "text": "On this iPad",
+          "x": 0.27,
+          "y": 0.42,
+          "angle": -7
+        },
+        {
+          "text": "You can cancel",
+          "x": 0.73,
+          "y": 0.8,
+          "angle": 6
+        }
+      ],
+      "cap_scale": 0.85
+    },
+    {
+      "raw": "raw-ipad/1-select.png",
+      "slot": "ipad-13",
+      "out": "13-inch-ipad/4.png",
+      "shot_scale": 0.7,
+      "caption": "Pay once.\n[No subscription.]",
+      "subline": "No ads, no accounts, no tracking."
+    }
+  ]
+}
