@@ -86,7 +86,7 @@ The site's copies in `docs/` are resized from the same raw captures, not from th
 |---|---|
 | Device | iPhone 17 Pro Max, 1320 × 2868; iPad Pro 13-inch (M5), 2064 × 2752 |
 | Slot | iPhone 6.9" and 6.3", both from the same raw captures (App Store Connect requires the 6.3" set, iPhone with Dynamic Island medium display, since 1.5.1: #80), and iPad 13 inch |
-| Captured | iPhone 2026-11-30, iPad 2026-12-01, both from `main` after #99, iOS 26.5 simulator |
+| Captured | Frames 1, 2 and 4: iPhone 2026-11-30, iPad 2026-12-01, from `main` after #99. Frame 3 recaptured on both 2026-12-02, from `main` after #102. iOS 26.5 simulator |
 | Appearance | Light, English, status bar overridden to 9:41 with full battery and signal |
 
 ## Recapturing
@@ -123,3 +123,8 @@ the pinned Next button instead of being cut off by it.
 **Recapture whenever the UI changes.** These are version metadata in App Store Connect, so a stale
 set can only be replaced with a version submission. The 1.1 set survived three releases showing a
 format picker the app no longer had, and the 1.5.1 result frame showed no photo at all.
+
+**A string the app stops saying is a UI change.** #102 took "This cannot be undone" out of the
+confirm screen, and frame 3 kept saying it in all three sizes and in the site's copy, because the
+captures predate the fix. Nobody had changed a screen, so nobody thought to look at the pictures of
+one. When a copy change lands, check which frames show that copy before the set goes up.
