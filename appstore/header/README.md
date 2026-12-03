@@ -15,8 +15,12 @@ dependency, and the hub's virtual environment has it.
 
 ## The idea
 
-The photo stays, the file does not. One drawn photo above a storage bar pulled back to a fraction
-of its track, with a lime marker where it stopped.
+The photo stays, the file does not. One drawn photo above a gauge whose cells are mostly empty,
+with a lime mark on the photo's own corner.
+
+**The gauge is cells, not a filled track.** A track with a marker sitting at the boundary reads as
+a scrubber or a slider, and on a photo app that points at video. The first pass was exactly that,
+and the hub caught it before the upload. Cells cannot be dragged, so they read as an amount.
 
 **One photo, because there is only ever one.** A before and after pair would put two copies of the
 same picture on the page, and the thing this app does that others do not is replace the original

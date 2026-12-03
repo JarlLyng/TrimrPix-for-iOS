@@ -2,10 +2,15 @@
 """App Store product page header for TrimrPix for iOS (#105), 3840 x 1646.
 
 One idea for someone who has never seen the app: the photo stays, the file does
-not. A single drawn photo rests above a storage bar that has been pulled back to
-a fraction of its track, with a lime marker where it stopped. One photo, one bar,
-no second copy and no crop, because the app replaces the original in place and
-never touches the picture's dimensions.
+not. A single drawn photo rests above a gauge whose cells are mostly empty, with
+a lime mark on the photo's own corner. One photo, one gauge, no second copy and
+no crop, because the app replaces the original in place and never touches the
+picture's dimensions.
+
+The gauge is cells rather than a filled track. A track with a marker at the
+boundary reads as a scrubber or a slider, which on a photo app would point at
+video, and a first pass had exactly that. Cells cannot be dragged, so they read
+as an amount.
 
 Drawn rather than screenshotted, so it stays sharp at 4K, and free of text, so
 one image serves every store language.
@@ -41,14 +46,17 @@ OLIVE = (0x4A, 0x59, 0x00)
 LIME = (0xD0, 0xFF, 0x00)
 WHITE = (0xFF, 0xFF, 0xFF)
 
-# The subject, centred in the safe area. The card's height and the bar below it
+# The subject, centred in the safe area. The card's height and the gauge below it
 # have to clear the safe area's 661 px, so the card is 16:9 rather than taller.
-CARD_W, CARD_H = 856, 482
+CARD_W, CARD_H = 896, 504
 CARD_RADIUS = 40
-GAP = 44
-BAR_H = 52
-BAR_FILL = 0.38  # how far along the track the compressed file reaches
-BADGE = 96
+GAP = 40
+BAR_H = 56
+BAR_CELLS = 14
+BAR_GAP = 10
+BAR_FILL = 0.38  # how much of the gauge the compressed file still takes
+BADGE = 108
+BADGE_INSET = 70  # keeps the badge inside the card's rounded corner
 GLOW_ALPHA = 0.16  # the poster set's olive haze, so the ground reads as soft sage
 
 SS = 2  # supersampling for the drawn subject
@@ -140,44 +148,46 @@ def paste_card(img: Image.Image, card: Image.Image, x: int, y: int) -> None:
     img.paste(card, (x, y), card)
 
 
-def size_bar(img: Image.Image, x0: float, y0: float) -> float:
-    """The track is what the file used to take, the olive fill is what it takes
-    now. Returns the x where the fill stops, which is where the marker goes."""
+def gauge(img: Image.Image, x0: float, y0: float) -> None:
+    """Cells the width of the picture above them: the solid ones are what the
+    file takes now, the hollow ones what it no longer takes. Cells rather than a
+    filled track, because a track with a marker on it reads as a scrubber."""
+    cell = (CARD_W - BAR_GAP * (BAR_CELLS - 1)) / BAR_CELLS
     layer = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    x1, y1 = x0 + CARD_W, y0 + BAR_H
-    d.rounded_rectangle(
-        [x0 * SS, y0 * SS, x1 * SS, y1 * SS], radius=BAR_H / 2 * SS, fill=mix(GROUND, OLIVE, 0.26) + (255,)
-    )
-    stop = x0 + CARD_W * BAR_FILL
-    d.rounded_rectangle(
-        [x0 * SS, y0 * SS, stop * SS, y1 * SS], radius=BAR_H / 2 * SS, fill=OLIVE + (255,)
-    )
+    for i in range(BAR_CELLS):
+        x = x0 + i * (cell + BAR_GAP)
+        box = [x * SS, y0 * SS, (x + cell) * SS, (y0 + BAR_H) * SS]
+        if i < round(BAR_CELLS * BAR_FILL):
+            d.rounded_rectangle(box, radius=12 * SS, fill=OLIVE + (255,))
+        else:
+            d.rounded_rectangle(
+                box, radius=12 * SS, outline=mix(GROUND, OLIVE, 0.38) + (255,), width=4 * SS
+            )
     layer = layer.resize((W, H), Image.LANCZOS)
     img.paste(layer, (0, 0), layer)
-    return stop
 
 
 def marker(img: Image.Image, cx: float, cy: float) -> None:
     """The one piece of lime, and the rule is that lime only ever sits behind
-    black. A chevron pulled left, for a file that came back in."""
+    black. An arrow down, for less, on the picture's own corner."""
     layer = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     half = BADGE / 2
     d.rounded_rectangle(
         [(cx - half) * SS, (cy - half) * SS, (cx + half) * SS, (cy + half) * SS],
-        radius=26 * SS,
+        radius=30 * SS,
         fill=LIME + (255,),
     )
-    arm, gap_, stroke = 17, 11, 9
-    for i in (-1, 1):
-        tip = cx + i * gap_ / 2 - arm / 2 + (0 if i < 0 else arm)
-        d.line(
-            [((tip + arm) * SS, (cy - arm) * SS), (tip * SS, cy * SS), ((tip + arm) * SS, (cy + arm) * SS)],
-            fill=TEXT + (255,),
-            width=stroke * SS,
-            joint="curve",
-        )
+    shaft, head, stroke = 26, 16, 10
+    d.line([(cx * SS, (cy - shaft) * SS), (cx * SS, (cy + shaft) * SS)], fill=TEXT + (255,), width=stroke * SS)
+    d.line(
+        [((cx - head) * SS, (cy + shaft - head) * SS), (cx * SS, (cy + shaft) * SS),
+         ((cx + head) * SS, (cy + shaft - head) * SS)],
+        fill=TEXT + (255,),
+        width=stroke * SS,
+        joint="curve",
+    )
     layer = layer.resize((W, H), Image.LANCZOS)
     img.paste(layer, (0, 0), layer)
 
@@ -194,13 +204,13 @@ def render(guides: bool) -> Image.Image:
 
     paste_card(img, photo_card(), card_x, round(top))
     bar_y = top + CARD_H + GAP
-    stop = size_bar(img, card_x, bar_y)
-    marker(img, stop, bar_y + BAR_H / 2)
+    gauge(img, card_x, bar_y)
+    marker(img, card_x + CARD_W - BADGE_INSET, top + CARD_H - BADGE_INSET)
 
-    # The subject is the card, the bar and the marker, which hangs below the bar.
+    # The subject is the card and the gauge, and the marker sits on the card.
     # Checked rather than eyeballed, so a later tweak to the sizes above cannot
     # push something outside the safe area without saying so.
-    subject = (card_x, top, card_x + CARD_W, max(bar_y + BAR_H, bar_y + BAR_H / 2 + BADGE / 2))
+    subject = (card_x, top, card_x + CARD_W, bar_y + BAR_H)
     if not (SAFE[0] <= subject[0] and subject[2] <= SAFE[2]
             and SAFE[1] <= subject[1] and subject[3] <= SAFE[3]):
         raise SystemExit(f"the subject {tuple(round(v) for v in subject)} runs outside the safe area {SAFE}")
