@@ -5,6 +5,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [1.5.2] - 2026-12
 
+### Added
+- **The result screen now shows each photo with its size before and after.** It gave you the totals and never showed you a photo, so the proof that anything had happened to your own pictures was a number. Every compressed photo now has a row with its thumbnail, the size it was, the size it is and the percentage saved. Nothing new is stored, and the compression itself is untouched.
+
 ### Changed
 - **The app no longer says that compressing cannot be undone, because it can.** Photos keeps the original of an in-place edit, so Revert to Original brings the photo back, and a photo that has to be replaced rather than edited goes to Recently Deleted, where it stays for 30 days. The confirm screen and the VoiceOver hint on the slider now say that, in all five languages. The App Store listing dropped the same claim in 1.5.1 and the site followed, so the app was the last place still making it.
 - **Diagnostics are anonymous, and that took more than leaving personal data out.** Crash reporting SDKs normally attach a random identifier that stays the same for as long as the app is installed, which lets separate reports be recognised as coming from the same phone. TrimrPix now sends every report as one shared user, with no installation ID, no device ID and no hash of the device identifier. Session tracking is switched off, because a session cannot be sent without such an identifier. A crash report also lists file paths, and on iOS the app's own path contains a code that changes on every install and update, so that code is replaced before the report leaves the phone.
