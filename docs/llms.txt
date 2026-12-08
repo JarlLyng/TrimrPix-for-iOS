@@ -14,7 +14,7 @@
 
 ## Privacy
 - All processing happens on the device. No photo ever leaves it. No accounts, no cloud, no ads.
-- The only data collected is anonymous crash reports (via Sentry): stack traces, device type, iOS and app version. No personal data, no photos.
+- The only data collected is anonymous crash reports and diagnostics about hangs and performance (via Sentry): stack traces, device type, iOS and app version. No personal data, no photos.
 - The marketing website uses Umami, a cookieless privacy-friendly analytics tool.
 
 ## Facts
